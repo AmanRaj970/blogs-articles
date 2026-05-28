@@ -1,1 +1,241 @@
-click:-https://medium.com/@aman970999/everything-about-transport-layer-tcp-udp-5250c1473a93
+# Transport Layer of OSI Model
+
+## Overview
+The Transport Layer is the **4th layer** of the OSI (Open Systems Interconnection) Model. It is responsible for providing end-to-end communication services to applications, ensuring data is reliably and efficiently transferred between source and destination hosts across the network.
+
+**Original Article:** [Everything About Transport Layer - TCP/UDP](https://medium.com/@aman970999/everything-about-transport-layer-tcp-udp-5250c1473a93)
+
+---
+
+## Key Functions of Transport Layer
+
+1. **End-to-End Communication** - Manages communication between sender and receiver applications
+2. **Segmentation & Reassembly** - Breaks data into segments and reassembles them at destination
+3. **Port-Based Addressing** - Uses port numbers to identify specific applications
+4. **Flow Control** - Manages data transmission rate to prevent receiver overflow
+5. **Error Detection** - Detects and handles transmission errors
+6. **Multiplexing/Demultiplexing** - Combines multiple streams and separates them at destination
+7. **Connection Management** - Establishes, maintains, and terminates connections (TCP)
+8. **Congestion Control** - Manages network congestion to optimize throughput
+
+---
+
+## Main Protocols
+
+### 1. **TCP (Transmission Control Protocol)**
+
+**Characteristics:**
+- **Connection-Oriented** - Requires establishment before data transfer
+- **Reliable** - Guarantees delivery in correct order
+- **Flow Control** - Uses sliding window mechanism
+- **Congestion Control** - Adjusts transmission rate based on network conditions
+- **Error Detection** - Checksum verification
+
+**How TCP Works:**
+```
+1. Three-Way Handshake (Connection Establishment)
+   - SYN → (Client to Server)
+   - SYN-ACK ← (Server to Client)
+   - ACK → (Client to Server)
+
+2. Data Transfer (Reliable Delivery)
+   - Data sent with sequence numbers
+   - Receiver acknowledges receipt
+   - Lost packets are retransmitted
+
+3. Connection Termination (Four-Way Handshake)
+   - FIN → (Close request)
+   - ACK ← (Acknowledgment)
+   - FIN ← (Acknowledgment of close)
+   - ACK → (Final acknowledgment)
+```
+
+**Use Cases:**
+- Email (SMTP)
+- Web browsing (HTTP/HTTPS)
+- File transfer (FTP)
+- Remote login (SSH, Telnet)
+
+---
+
+### 2. **UDP (User Datagram Protocol)**
+
+**Characteristics:**
+- **Connectionless** - No connection setup required
+- **Unreliable** - No guarantee of delivery or order
+- **Low Overhead** - Minimal protocol overhead
+- **Fast** - Minimal latency
+- **No Flow Control** - Sends data without checking receiver readiness
+
+**How UDP Works:**
+```
+1. Sender sends datagram directly
+2. No acknowledgment required
+3. Receiver accepts or discards datagram
+4. No retransmission mechanism
+```
+
+**Use Cases:**
+- Live streaming (video/audio)
+- Online gaming
+- DNS queries
+- VoIP
+- IoT applications
+
+---
+
+### TCP vs UDP Comparison
+
+| Feature | TCP | UDP |
+|---------|-----|-----|
+| **Connection** | Connection-Oriented | Connectionless |
+| **Reliability** | Reliable | Unreliable |
+| **Ordering** | Ordered delivery | No ordering guarantee |
+| **Speed** | Slower | Faster |
+| **Overhead** | High | Low |
+| **Error Checking** | Extensive | Basic checksum |
+| **Flow Control** | Yes | No |
+| **Congestion Control** | Yes | No |
+| **Use Case** | Data accuracy critical | Speed critical |
+
+---
+
+## Port Numbers
+
+Transport Layer uses **port numbers** to identify specific applications and services.
+
+**Port Ranges:**
+- **Well-Known Ports (0-1023)** - Reserved for standard services
+  - HTTP: 80
+  - HTTPS: 443
+  - SMTP: 25
+  - DNS: 53
+  - SSH: 22
+  
+- **Registered Ports (1024-49151)** - Available for custom applications
+- **Dynamic/Private Ports (49152-65535)** - Temporary ports for client applications
+
+---
+
+## Flow Control
+
+**Purpose:** Prevent sender from overwhelming receiver with data
+
+**Sliding Window Mechanism:**
+```
+- Receiver advertises window size
+- Sender can send up to window size bytes
+- As receiver acknowledges, window slides
+- Allows efficient data transmission without loss
+```
+
+---
+
+## Congestion Control (TCP)
+
+**Purpose:** Optimize network utilization and prevent packet loss
+
+**Algorithms:**
+1. **Slow Start** - Exponentially increase transmission rate
+2. **Congestion Avoidance** - Linearly increase rate
+3. **Fast Retransmit** - Quickly retransmit lost packets
+4. **Fast Recovery** - Recover from congestion faster
+
+---
+
+## Segment Structure
+
+### TCP Segment Header:
+```
++--------+--------+--------+--------+
+| Source Port (16 bits) | Dest Port (16 bits) |
++--------+--------+--------+--------+
+| Sequence Number (32 bits) |
++--------+--------+--------+--------+
+| Acknowledgment Number (32 bits) |
++--------+--------+--------+--------+
+| Data Offset | Flags | Window Size |
++--------+--------+--------+--------+
+| Checksum (16 bits) | Urgent Pointer |
++--------+--------+--------+--------+
+| Options (Variable) |
++--------+--------+--------+--------+
+```
+
+### UDP Datagram Header:
+```
++--------+--------+--------+--------+
+| Source Port (16 bits) | Dest Port (16 bits) |
++--------+--------+--------+--------+
+| Length (16 bits) | Checksum (16 bits) |
++--------+--------+--------+--------+
+```
+
+---
+
+## Key Concepts
+
+### **Multiplexing**
+- Multiple application streams from different processes
+- All transmitted through single network connection
+- Multiplexer at sender side
+
+### **Demultiplexing**
+- Incoming data separated based on port numbers
+- Delivered to respective applications
+- Demultiplexer at receiver side
+
+### **Service Types**
+1. **Reliable Delivery Service** - TCP
+2. **Unreliable Delivery Service** - UDP
+3. **Congestion-Controlled Service** - TCP
+4. **Best-Effort Service** - UDP
+
+---
+
+## Real-World Examples
+
+### Scenario 1: Web Browsing
+```
+Client Application: Browser
+Protocol: TCP (HTTP/HTTPS)
+Process:
+1. Browser initiates TCP connection on port 80/443
+2. Server accepts connection
+3. HTTP request sent reliably
+4. Server responds with data
+5. Data delivered in order and complete
+```
+
+### Scenario 2: Video Streaming
+```
+Client Application: Video Player
+Protocol: UDP
+Process:
+1. No connection setup
+2. Server streams video frames as UDP datagrams
+3. Some frames may be lost (acceptable)
+4. Low latency achieved for smooth playback
+```
+
+---
+
+## Summary
+
+The Transport Layer is crucial for application communication, providing two primary protocols:
+
+- **TCP** - For applications requiring guaranteed, ordered, reliable delivery
+- **UDP** - For applications prioritizing speed over reliability
+
+Understanding these protocols and their characteristics is essential for:
+- Network programming
+- Application design
+- Network troubleshooting
+- Performance optimization
+
+---
+
+## Further Reading
+- **RFC 793** - Transmission Control Protocol (TCP)
+- **RFC 768** - User Datagram Protocol (UDP)
+- **Deep Dive:** [Medium Article - Everything About Transport Layer](https://medium.com/@aman970999/everything-about-transport-layer-tcp-udp-5250c1473a93)

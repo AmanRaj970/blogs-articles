@@ -1,7 +1,12 @@
 # Transport Layer of OSI Model
 
+## 📖 Read the Full Article
+> **🔗 [Everything About Transport Layer - TCP/UDP on Medium](https://medium.com/@aman970999/everything-about-transport-layer-tcp-udp-5250c1473a93)**
+
+---
+
 ## Overview
-The Transport Layer is the **4th layer** of the OSI (Open Systems Interconnection) Model. It is responsible for providing end-to-end communication services to applications, ensuring data is reliably and efficiently transferred between source and destination hosts across the network.
+The Transport Layer is the **4th layer** of the OSI (Open Systems Interconnection) Model. It is responsible for providing end-to-end communication services to applications, ensuring data is reliably delivered.
 
 **Original Article:** [Everything About Transport Layer - TCP/UDP](https://medium.com/@aman970999/everything-about-transport-layer-tcp-udp-5250c1473a93)
 
@@ -238,4 +243,8 @@ Understanding these protocols and their characteristics is essential for:
 ## Further Reading
 - **RFC 793** - Transmission Control Protocol (TCP)
 - **RFC 768** - User Datagram Protocol (UDP)
-- **Deep Dive:** [Medium Article - Everything About Transport Layer](https://medium.com/@aman970999/everything-about-transport-layer-tcp-udp-5250c1473a93)
+- **📚 [Medium Article - Everything About Transport Layer](https://medium.com/@aman970999/everything-about-transport-layer-tcp-udp-5250c1473a93)**
+
+---
+
+**Last Updated:** May 2026
